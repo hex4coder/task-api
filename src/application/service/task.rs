@@ -39,4 +39,9 @@ impl TaskService {
             Err(TaskError::NotFound)
         }
     }
+
+    pub fn get_task_by_id(&self, id: u32) -> Result<Task, TaskError> {
+        let task = self.repo.find_by_id(id).ok_or(TaskError::NotFound)?;
+        Ok(task)
+    }
 }

@@ -1,0 +1,17 @@
+###
+GET http://localhost:9000/tasks
+
+
+###
+GET http://localhost:9000/tasks/1
+
+###
+GET http://localhost:9000/tasks/2
+
+###
+POST http://localhost:9000/tasks
+content-type: application/json
+
+{
+    "name": "sample task 2"
+}
