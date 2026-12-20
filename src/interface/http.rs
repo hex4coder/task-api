@@ -18,7 +18,7 @@ async fn list_tasks(State(service): State<AppState>) -> Json<Vec<TaskResponse>> 
 }
 
 async fn get_by_id(State(service): State<AppState>, Path(id): Path<u32>) -> Result<Json<TaskResponse>, StatusCode> {
-    service.toggle_task(id).map(|task| Json(TaskResponse::from(task))).map_err(|e| match e {
+    service.get_task_by_id(id).map(|task| Json(TaskResponse::from(task))).map_err(|e| match e {
         TaskError::NotFound => StatusCode::NOT_FOUND
     })
 }
