@@ -1,28 +1,34 @@
-#[derive(Debug)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Task {
-    name: String,
-    completed: bool
+    pub id: u32,
+    pub name: String,
+    pub completed: bool
 }
 
 impl Task {
-    pub fn new(name: &str) -> Self {
+    pub fn new(id: u32, name: String) -> Self {
         Self {
-            name: String::from(name),
+            id,
+            name,
             completed: false
         }
     }
 
-    fn complete(&mut self) {
+    pub fn toggle(&mut self) {
+        self.completed = !self.completed;
+    }
+
+    pub fn complete(&mut self) {
         self.completed = true;
     }
 
-    fn status(&self) -> String {
-        let status = if self.completed {"selesai"} else {"belum selesai"};
-        format!("{} ({})", self.name, status)
-    }
+    // pub fn status(&self) -> String {
+    //     let status = if self.completed {"selesai"} else {"belum selesai"};
+    //     format!("{} ({})", self.name, status)
+    // }
 
-    fn print(&self) {
-        let status = if self.completed {"selesai"} else {"belum selesai"};
-        println!("{} ({})", self.name, status)
-    }
+    // pub fn print(&self) {
+    //     let status = if self.completed {"selesai"} else {"belum selesai"};
+    //     println!("{} ({})", self.name, status)
+    // }
 }
